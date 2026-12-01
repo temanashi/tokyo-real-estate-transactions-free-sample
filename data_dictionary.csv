@@ -1,0 +1,35 @@
+column_name,definition,source_field_api,source_field_japanese,unit_or_format,notes
+property_type,"Type of property / transaction category as classified by MLIT.",Type,種類,category,"This product contains: Residential Land (Land and Building); Residential Land (Land Only); Pre-owned Condominiums, etc. Agricultural land and forest land are excluded."
+region_type,"Land-use character of the area around the property (residential, commercial, industrial, or potential residential).",Region,地域,category,"Mainly provided for land transactions; blank on most condominium records."
+municipality_code,"Five-digit code of the municipality (city, ward, town or village), following the Japanese local government code system.",MunicipalityCode,市区町村コード,5-digit code,"Tokyo codes start with 13 (e.g. 13101 = Chiyoda Ward). Stable join key to Japanese municipality master data."
+prefecture,Prefecture name. Always ""Tokyo"" in this product.,Prefecture,都道府県名,text,
+municipality,"Municipality name in English (ward, city, town or village).",Municipality,市区町村名,text,"Romanisation follows the official API English conventions; long-vowel marks (macrons) are not used."
+district_name,"District / neighbourhood name within the municipality, in romanised Japanese.",DistrictName,地区名,text,"Romanised without macrons. May be blank on some records."
+trade_price_jpy,"Total transaction price in Japanese yen, as reported in the source survey.",TradePrice,取引価格（総額）,JPY,"A reference value from a questionnaire survey, not an official registry price. See trade_price_usd for the converted figure."
+price_per_tsubo_jpy,"Price per tsubo (1 tsubo = approx. 3.30579 sqm), in Japanese yen.",PricePerUnit,坪単価,JPY per tsubo,"Mainly for land transactions; blank on most condominium records."
+floor_plan,"Floor plan layout (e.g. 2LDK, 3DK).",FloorPlan,間取り,text,"Japanese layout notation: the number is the room count; L = living room, D = dining room, K = kitchen, S = storage / service room. Mainly for condominiums and houses."
+area_sqm,"Area in square metres: land area for land records, exclusive floor area for condominium units.",Area,面積（㎡）,sqm,"The meaning depends on property_type (land area vs. unit floor area)."
+unit_price_jpy_per_sqm,"Transaction price per square metre, in Japanese yen.",UnitPrice,取引価格（㎡単価）,JPY per sqm,"As published by the source; not recomputed from trade_price_jpy and area_sqm."
+land_shape,"Shape of the land lot (e.g. Rectangular, Irregular, Nearly Rectangular, Flag-shaped Lot, etc.).",LandShape,土地の形状,category,Land records only.
+frontage_m,"Width of the lot frontage along the road, in metres.",Frontage,間口,m,Land records only.
+total_floor_area_sqm,"Total floor area of the building, in square metres.",TotalFloorArea,延床面積（㎡）,sqm,"May be blank for land-only records."
+building_year,"Year the building was constructed (western calendar year).",BuildingYear,建築年,year,"Buildings recorded as ""pre-war"" in the source have no numeric year and are left blank."
+building_structure,"Building structure code: RC = reinforced concrete, SRC = steel-framed reinforced concrete, S = steel frame, W = wooden, LS = light-gauge steel, B = concrete block.",Structure,建物の構造,code,"Multiple structures may appear comma-separated."
+building_use,"Use of the building (e.g. House, Office, Shop), as reported in the survey.",Use,用途,text,"Respondent-reported; combinations may appear comma-separated."
+future_purpose,"Intended future use of the property after the transaction, as reported by the respondent.",Purpose,今後の利用目的,text,Free-text survey response; shipped as reported.
+frontage_road_direction,"Direction in which the frontage road lies, relative to the lot (North, South, East, West, Northeast, etc., or No Road Frontage).",Direction,前面道路：方位,category,
+frontage_road_type,"Type / administrator of the frontage road (e.g. National Road, Prefectural Road, Municipal Road, Private Road).",Classification,前面道路の種類,category,
+frontage_road_width_m,"Width of the frontage road, in metres.",Breadth,前面道路：幅員（m）,m,
+city_planning_zone,"Zoning category under the City Planning Act (e.g. Commercial Zone, Category 1 Residential Zone, Quasi-Industrial Zone, Urbanization Control Area).",CityPlanning,都市計画,category,Official English names of the zoning categories are used.
+building_coverage_ratio_pct,"Maximum building coverage ratio allowed for the lot, in percent.",CoverageRatio,建ぺい率（％）,percent,
+floor_area_ratio_pct,"Maximum floor-area ratio allowed for the lot, in percent.",FloorAreaRatio,容積率（％）,percent,
+period,"Quarter in which the transaction took place, in the source wording (e.g. ""3rd quarter 2024"").",Period,取引時点,text,"Use period_iso for sorting, filtering and grouping."
+renovation_status,"For pre-owned condominiums: whether the unit had been renovated at the time of the transaction (Renovated / Not Renovated).",Renovation,改装,category,
+remarks,"Notes on the circumstances of the transaction (e.g. transactions between related parties, or sales under special conditions), as reported in the survey.",Remarks,取引の事情等,text,"Free text. Read before treating a price as a clean market reference."
+price_category,"Which MLIT price series the record belongs to.",PriceCategory,価格区分,category,"This product contains only ""Real Estate Transaction Price Information"" (survey-based). Contract Price Information (from REINS) is excluded."
+district_code,Official code of the district within the municipality.,DistrictCode,地区コード,code,"Published by the API; blank where the source does not provide it."
+period_iso,"DERIVED. Transaction quarter in ISO-style format, derived from period.",(derived from Period),（派生）,YYYY-Qn,"Use for time-series grouping; one value per quarter, e.g. 2024-Q3."
+building_age_years,"DERIVED. Age of the building at the time of the transaction: transaction year minus building_year.",(derived),(派生),years,"Blank when building_year is unknown, or not earlier than the transaction year."
+trade_price_usd,"DERIVED. Total transaction price converted to US dollars: trade_price_jpy / fx_rate_jpy_usd, rounded to whole dollars.",(derived),(派生),USD,"Reference conversion only; the authoritative price is trade_price_jpy."
+fx_rate_jpy_usd,"DERIVED. ECB reference exchange rate (JPY per 1 USD) used for trade_price_usd, taken at the end of the transaction quarter.",(derived),(派生),JPY per USD,Same rate for every record in a quarter.
+fx_date,"DERIVED. Date of the FX rate recorded in fx_rate_jpy_usd (the quarter-end business day).",(derived),(派生),YYYY-MM-DD,
