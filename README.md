@@ -8,6 +8,20 @@ The full product covers all of Tokyo for the most recent 20 quarters
 (155,771 records in the 2026-12-01 release), with a data dictionary and
 a validation report for every release.
 
+## Full dataset
+
+The full dataset (2021-Q3 – 2026-Q2, 155,771 rows, 34 columns) is available on Gumroad:
+
+- **Full dataset — $39:** https://temanashi.gumroad.com/l/mlllc
+- **Monthly updates — $15/month:** https://temanashi.gumroad.com/l/yypfvy
+- **Product page:** https://temanashi.pages.dev/en/data/tokyo-real-estate-transactions/
+
+The same free sample is also available on:
+
+- **Kaggle:** https://www.kaggle.com/datasets/temanashi/tokyo-real-estate-transactions-free-sample
+- **Hugging Face:** https://huggingface.co/datasets/temanashi/tokyo-real-estate-transactions-free-sample
+- **Zenodo:** https://zenodo.org/records/24735583 (DOI: 10.5281/zenodo.24735583)
+
 ## Contents
 
 - `sample_100.csv` — 100 records, 34 columns (UTF-8)
